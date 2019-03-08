@@ -4,7 +4,7 @@ RESTful services think of resources, located by URI links. So normally the servi
 
 Normally in a UI, user wouldn't change anything until it's displayed first, therefore, when a PUT request is triggered, it's relatively easy to provide the whole set of properties of the resource, so that the change will be made. PUT method requires a full set of properties to be submitted, even if there's only one property got really changed.
 
-Now, what is idempotence?
+**Now, what is idempotence?**
 
 It means multiple times of submission would end up with the same intended/side effect: the expected change on the resource.
 
@@ -14,7 +14,7 @@ There's also a name called "safe method", which means the execution of the metho
 
 Let's take one example. Both POST and PUT are capable of creating a resource, difference is PUT would first make sure the requested URI doesn't exist, otherwise just update, while POST just go create a resource under the requested URI. Therefore, multiple POST requests would create multiple resources, while multiple PUT requests return the same resource. This makes POST not idempotent, but PUT idempotent.
 
-Now, why is idempotent and safe method (nullipotent) important?
+**Now, why is idempotent and safe method (nullipotent) important?**
 
 From HTTP RFC documents we can see safe method is to prevent harm from spiders or other automation. Putting authentication & authorization aside, if a GET method was used for unsafe services, like change properties, a spider would cause unexpected result. Idempotence is to prevent harm from retry of failed attempts. HTTP protocol is used in Internet environment, where networking wouldn't be reliable all the time. There'll be failed attempts or delayed attempts. If retry happened, there could be two or more attempts triggered, and this shouldn't cause unexpected result on the resource.
 
@@ -28,7 +28,7 @@ In order to make partial change easier, PATCH method was introduced. This implie
 
 This makes PATCH special, that it depends on the change operation, whether a specific PATCH request is idempotent. One cannot judge just by the name of method. e.g. using operation "add" is similar as PUT, using "replace" is update, these are to be idempotent, but using "move" wouldn't be idempotent.
 
-Now, what's is "same effect"?
+**Now, what's is "same effect"?**
 
 Let's consider cases like getting the server time, the latest blog of a given user. It's "get the newest state of the resource", while the state would change over time. If there're such RESTful APIs and GET method was used, is it safe or idempotent? It doesn't return the same result every time.
 
